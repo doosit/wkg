@@ -4,8 +4,8 @@
 #!homepage=https://github.com/doosit/wkg
 
 [wkg]
-http-response ^https:\/\/dev\.coc\.10086\.cn\/coc3\/coc3-market-activity\/arrange\/checkQualificByActivityId\/v(?:3|5)(?:\?.*)?$ wkg-path=https://raw.githubusercontent.com/doosit/wkg/main/cmcc_aigou_no_qualification_loon.js,requires-body=true,timeout=10,tag=移动爱购购买资格恢复,enable=true
-http-response ^https:\/\/dev\.coc\.10086\.cn\/coc3\/coc3-market-activity\/arrange\/getProByActId(?:\?.*)?$ wkg-path=https://raw.githubusercontent.com/doosit/wkg/main/cmcc_aigou_no_qualification_loon.js,requires-body=true,timeout=10,tag=移动爱购日期状态自适应,enable=true
+http-response ^https:\/\/dev\.coc\.10086\.cn\/coc3\/coc3-market-activity\/arrange\/checkQualificByActivityId\/v(?:3|5)(?:\?.*)?$ wkg-path=https://raw.githubusercontent.com/doosit/wkg/refs/heads/main/cmcc_aigou_no_qualification_loon.js,requires-body=true,timeout=10,tag=移动爱购购买资格恢复,enable=true
+http-response ^https:\/\/dev\.coc\.10086\.cn\/coc3\/coc3-market-activity\/arrange\/getProByActId(?:\?.*)?$ wkg-path=https://raw.githubusercontent.com/doosit/wkg/refs/heads/main/cmcc_aigou_no_qualification_loon.js,requires-body=true,timeout=10,tag=移动爱购日期状态自适应,enable=true
 
 [MITM]
 hostname = dev.coc.10086.cn
