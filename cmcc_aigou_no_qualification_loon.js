@@ -21,6 +21,9 @@ getProByActId
 */
 
 (function () {
+  var QUALIFICATION_URL_RE =
+    /\/checkQualificByActivityId\/v(?:3|5)(?:\?|$)/;
+  var ACTIVITY_URL_RE = /\/arrange\/getProByActId(?:\?|$)/;
   var body =
     typeof $response !== "undefined" && $response ? $response.body : "";
   var url =
@@ -85,7 +88,8 @@ getProByActId
     }
 
     rows = rows.map(function (row) {
-      var item = row && typeof row === "object" ? row : {};
+      var item =
+        row && typeof row === "object" && !Array.isArray(row) ? row : {};
       item.skuResultCode = 0;
       item.skuResultMsg = "success";
       return item;
@@ -138,7 +142,10 @@ getProByActId
 
       targetGoods.forEach(function (goods) {
         goodsCount += 1;
-        if (!isFinite(Number(goods.availableNum)) || Number(goods.availableNum) <= 0) {
+        if (
+          !isFinite(Number(goods.availableNum)) ||
+          Number(goods.availableNum) <= 0
+        ) {
           goods.availableNum = 1;
           changed += 1;
         }
@@ -163,14 +170,19 @@ getProByActId
 
   try {
     var payload = JSON.parse(body);
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      console.log("移动爱购购买状态恢复：响应结构不符合预期，已原样放行");
+      $done({});
+      return;
+    }
 
-    if (/\/checkQualificByActivityId\/v(?:3|5)(?:\?|$)/.test(url)) {
+    if (QUALIFICATION_URL_RE.test(url)) {
       payload = restoreQualification(payload);
       $done({ body: JSON.stringify(payload) });
       return;
     }
 
-    if (/\/arrange\/getProByActId(?:\?|$)/.test(url)) {
+    if (ACTIVITY_URL_RE.test(url)) {
       var activityResult = restoreActivityState(payload);
       if (activityResult.changed > 0) {
         $done({ body: JSON.stringify(payload) });
